@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://benchaamohamedelamine-stack.github.io/calculaes/sitemap.xml

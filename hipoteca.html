@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de hipoteca | CalculaES</title>
+<meta name="description" content="Cuota mensual e intereses totales de tu hipoteca según precio, entrada, tipo de interés y plazo.">
+<link rel="canonical" href="https://benchaamohamedelamine-stack.github.io/calculaes/hipoteca.html">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#14202e;--muted:#5a6b7d;--brand:#0b6e4f;--brand2:#095c42;--line:#e3e9ef;--accent:#f2b705}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1020px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--ink)}.logo span{color:var(--brand)}
+.nav nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.wrap{max-width:1020px;margin:auto;padding:20px 16px 48px}
+.hero{padding:18px 0 6px}.hero h1{font-size:30px;margin:0 0 6px}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:block;color:var(--ink)}
+.tile:hover{border-color:var(--brand);text-decoration:none}.tile b{font-size:17px}.tile p{color:var(--muted);margin:6px 0 0;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
+button:hover{background:var(--brand2)}
+.result{background:#eef7f2;border:1px solid #cfe6da;border-radius:12px;padding:16px;margin-top:16px}
+.big{font-size:28px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.note{color:var(--muted);font-size:13px}
+.cta{background:#fff8e1;border:1px solid #f0df9a;border-radius:12px;padding:16px;margin-top:16px}
+.cta b{font-size:16px}
+footer{border-top:1px solid var(--line);background:var(--card);padding:20px 16px;color:var(--muted);font-size:13px}
+footer .wrap{padding:0}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}
+@media print{header,footer,.no-print{display:none}.card{border:0}}
+</style></head><body>
+<header><div class="nav"><a class="logo" href="index.html">Calcula<span>ES</span></a>
+<nav><a href="sueldo-neto.html">Sueldo neto</a><a href="hipoteca.html">Hipoteca</a><a href="iva.html">IVA</a><a href="factura.html">Facturas</a><a href="json-csv.html">JSON a CSV</a></nav></div></header>
+<main class="wrap"><section class="hero"><h1>Calculadora de hipoteca</h1>
+<p>Cuota mensual, intereses totales y coste completo de tu hipoteca con el sistema de amortización francés.</p></section>
+<section class="card">
+<div class="row"><div><label for="precio">Precio de la vivienda (€)</label><input id="precio" type="number" value="200000" min="0" step="1000"></div>
+<div><label for="entrada">Entrada inicial (€)</label><input id="entrada" type="number" value="40000" min="0" step="1000"></div></div>
+<div class="row"><div><label for="tipo">Tipo de interés anual (%)</label><input id="tipo" type="number" value="3.2" min="0" step="0.05"></div>
+<div><label for="anos">Plazo (años)</label><input id="anos" type="number" value="25" min="1" max="40"></div></div>
+<button onclick="calcHip()">Calcular cuota</button>
+<div class="result" id="res" aria-live="polite"></div>
+<p class="note">No incluye seguros, comisiones, impuestos de compra ni gastos de notaría y registro. Compara siempre la TAE entre bancos.</p></section>
+<section class="card"><h2>Cómo se calcula la cuota</h2>
+<p>La mayoría de hipotecas en España usan el sistema francés: pagas la misma cuota cada mes, y al principio casi todo son intereses. La cuota se obtiene con la fórmula cuota = capital × i / (1 − (1+i)<sup>−n</sup>), donde i es el interés mensual y n el número de meses.</p>
+<p>Dos palancas importan más que ninguna otra: el plazo y el tipo. Alargar el plazo baja la cuota pero dispara los intereses totales; bajar el tipo aunque sea medio punto puede ahorrar miles de euros. Por eso la tabla muestra también cuánto pagarías con un tipo un punto mayor y uno menor: si la cuota con un punto más te ahoga, esa hipoteca es demasiado grande para ti.</p>
+<p>Como referencia prudente, los bancos suelen pedir que la cuota no supere el 30–35% de tus ingresos netos mensuales y financian como máximo el 80% del valor de tasación en vivienda habitual, así que necesitarás al menos el 20% de entrada más alrededor de un 10–12% para impuestos y gastos.</p></section>
+<section class='card'><h2>Preguntas frecuentes</h2><details><summary>¿Qué es la TAE y por qué importa más que el TIN?</summary><p>El TIN es solo el interés. La TAE suma comisiones y productos vinculados, así que es la cifra comparable entre ofertas de distintos bancos.</p></details><details><summary>¿Conviene amortizar anticipadamente?</summary><p>Reducir plazo ahorra más intereses que reducir cuota. Revisa si tu hipoteca tiene comisión por amortización anticipada y si te quedan deducciones aplicables.</p></details><details><summary>¿Tipo fijo o variable?</summary><p>El fijo da certeza de cuota; el variable suele empezar más barato pero sube y baja con el euríbor. La tabla de sensibilidad te ayuda a ver tu margen.</p></details></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la TAE y por qué importa más que el TIN?", "acceptedAnswer": {"@type": "Answer", "text": "El TIN es solo el interés. La TAE suma comisiones y productos vinculados, así que es la cifra comparable entre ofertas de distintos bancos."}}, {"@type": "Question", "name": "¿Conviene amortizar anticipadamente?", "acceptedAnswer": {"@type": "Answer", "text": "Reducir plazo ahorra más intereses que reducir cuota. Revisa si tu hipoteca tiene comisión por amortización anticipada y si te quedan deducciones aplicables."}}, {"@type": "Question", "name": "¿Tipo fijo o variable?", "acceptedAnswer": {"@type": "Answer", "text": "El fijo da certeza de cuota; el variable suele empezar más barato pero sube y baja con el euríbor. La tabla de sensibilidad te ayuda a ver tu margen."}}]}</script>
+<script>
+const fmt=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+function cuota(capital,tipoAnual,meses){const i=tipoAnual/100/12;if(i===0)return capital/meses;return capital*i/(1-Math.pow(1+i,-meses))}
+function calcHip(){
+ const precio=+document.getElementById('precio').value||0, entrada=+document.getElementById('entrada').value||0;
+ const tipo=+document.getElementById('tipo').value||0, anos=+document.getElementById('anos').value||1;
+ const capital=Math.max(0,precio-entrada), meses=anos*12, c=cuota(capital,tipo,meses);
+ const total=c*meses, intereses=total-capital;
+ const cUp=cuota(capital,tipo+1,meses), cDown=cuota(capital,Math.max(0,tipo-1),meses);
+ document.getElementById('res').innerHTML=`<div class="big">${fmt(c)} <small>al mes</small></div>
+ <table><tr><td>Capital prestado</td><td>${fmt(capital)}</td></tr>
+ <tr><td>Intereses totales</td><td>${fmt(intereses)}</td></tr>
+ <tr><td>Total a devolver</td><td>${fmt(total)}</td></tr>
+ <tr><td>Cuota si el tipo sube 1 punto</td><td>${fmt(cUp)}</td></tr>
+ <tr><td>Cuota si el tipo baja 1 punto</td><td>${fmt(cDown)}</td></tr></table>`;
+}
+calcHip();
+</script></main>
+<footer><div class="wrap"><p><b>CalculaES</b> — Calculadoras gratuitas para España, sin registro. Los cálculos son estimaciones orientativas y no sustituyen el asesoramiento de un profesional ni los simuladores oficiales.</p>
+<p><a href="sobre.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad</a> · <a href="index.html">Todas las herramientas</a></p></div></footer>
+</body></html>

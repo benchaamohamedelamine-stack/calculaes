@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de IVA | CalculaES</title>
+<meta name="description" content="Añade o quita el IVA del 21%, 10% o 4% y obtén base imponible, cuota y total.">
+<link rel="canonical" href="https://benchaamohamedelamine-stack.github.io/calculaes/iva.html">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#14202e;--muted:#5a6b7d;--brand:#0b6e4f;--brand2:#095c42;--line:#e3e9ef;--accent:#f2b705}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1020px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--ink)}.logo span{color:var(--brand)}
+.nav nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.wrap{max-width:1020px;margin:auto;padding:20px 16px 48px}
+.hero{padding:18px 0 6px}.hero h1{font-size:30px;margin:0 0 6px}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:block;color:var(--ink)}
+.tile:hover{border-color:var(--brand);text-decoration:none}.tile b{font-size:17px}.tile p{color:var(--muted);margin:6px 0 0;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
+button:hover{background:var(--brand2)}
+.result{background:#eef7f2;border:1px solid #cfe6da;border-radius:12px;padding:16px;margin-top:16px}
+.big{font-size:28px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.note{color:var(--muted);font-size:13px}
+.cta{background:#fff8e1;border:1px solid #f0df9a;border-radius:12px;padding:16px;margin-top:16px}
+.cta b{font-size:16px}
+footer{border-top:1px solid var(--line);background:var(--card);padding:20px 16px;color:var(--muted);font-size:13px}
+footer .wrap{padding:0}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}
+@media print{header,footer,.no-print{display:none}.card{border:0}}
+</style></head><body>
+<header><div class="nav"><a class="logo" href="index.html">Calcula<span>ES</span></a>
+<nav><a href="sueldo-neto.html">Sueldo neto</a><a href="hipoteca.html">Hipoteca</a><a href="iva.html">IVA</a><a href="factura.html">Facturas</a><a href="json-csv.html">JSON a CSV</a></nav></div></header>
+<main class="wrap"><section class="hero"><h1>Calculadora de IVA</h1>
+<p>Añade o quita el IVA a cualquier importe con los tipos vigentes en España: 21%, 10% y 4%.</p></section>
+<section class="card">
+<label for="importe">Importe (€)</label><input id="importe" type="number" value="121" min="0" step="0.01">
+<div class="row"><div><label for="tipo">Tipo de IVA</label><select id="tipo"><option value="21">21% general</option><option value="10">10% reducido</option><option value="4">4% superreducido</option></select></div>
+<div><label for="modo">Operación</label><select id="modo"><option value="quitar">El importe ya incluye IVA (quitar)</option><option value="anadir">El importe es sin IVA (añadir)</option></select></div></div>
+<button onclick="calcIva()">Calcular</button>
+<div class="result" id="res" aria-live="polite"></div></section>
+<section class="card"><h2>Qué tipo de IVA lleva cada cosa</h2>
+<p>El tipo general del 21% se aplica a la mayoría de bienes y servicios: ropa, electrónica, servicios profesionales o restauración en muchos casos. El reducido del 10% cubre, entre otros, alimentos en general, transporte de viajeros, hostelería y la compra de vivienda nueva. El superreducido del 4% se reserva a productos básicos como pan, leche, frutas y verduras, libros y medicamentos.</p>
+<p>Para quitar el IVA de un precio final no se resta el 21% directamente: se divide entre 1,21 (o entre 1,10 o 1,04). Así, 121 € con IVA son 100 € de base y 21 € de cuota. Para añadirlo, se multiplica la base por el tipo. Esta calculadora hace ambas operaciones y muestra base, cuota y total para que puedas copiarlos a tu factura o presupuesto.</p>
+<p>Recuerda que Canarias, Ceuta y Melilla no aplican IVA sino IGIC o IPSI, y que algunos servicios digitales entre empresas europeas pueden ir sin IVA por inversión del sujeto pasivo.</p></section>
+<section class='card'><h2>Preguntas frecuentes</h2><details><summary>¿Cómo quito el IVA de un precio?</summary><p>Divide el precio final entre 1 más el tipo: entre 1,21 para el 21%, entre 1,10 para el 10% y entre 1,04 para el 4%. La diferencia es la cuota de IVA.</p></details><details><summary>¿Qué IVA lleva una factura de autónomo?</summary><p>Por defecto el 21%, salvo que tu actividad esté en un tipo reducido o exenta (por ejemplo, formación reglada o servicios sanitarios).</p></details><details><summary>¿El IVA es un gasto para mí?</summary><p>Si eres autónomo o empresa, el IVA soportado se compensa con el repercutido en tu liquidación trimestral; no es un coste, salvo que no puedas deducirlo.</p></details></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo quito el IVA de un precio?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el precio final entre 1 más el tipo: entre 1,21 para el 21%, entre 1,10 para el 10% y entre 1,04 para el 4%. La diferencia es la cuota de IVA."}}, {"@type": "Question", "name": "¿Qué IVA lleva una factura de autónomo?", "acceptedAnswer": {"@type": "Answer", "text": "Por defecto el 21%, salvo que tu actividad esté en un tipo reducido o exenta (por ejemplo, formación reglada o servicios sanitarios)."}}, {"@type": "Question", "name": "¿El IVA es un gasto para mí?", "acceptedAnswer": {"@type": "Answer", "text": "Si eres autónomo o empresa, el IVA soportado se compensa con el repercutido en tu liquidación trimestral; no es un coste, salvo que no puedas deducirlo."}}]}</script>
+<script>
+const fmt=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+function calcIva(){
+ const imp=+document.getElementById('importe').value||0, t=+document.getElementById('tipo').value/100, modo=document.getElementById('modo').value;
+ let base,cuota,total;
+ if(modo==='quitar'){total=imp;base=imp/(1+t);cuota=total-base}else{base=imp;cuota=base*t;total=base+cuota}
+ document.getElementById('res').innerHTML=`<table><tr><td>Base imponible</td><td>${fmt(base)}</td></tr>
+ <tr><td>Cuota de IVA</td><td>${fmt(cuota)}</td></tr>
+ <tr><td><b>Total</b></td><td><b>${fmt(total)}</b></td></tr></table>`;
+}
+calcIva();
+</script></main>
+<footer><div class="wrap"><p><b>CalculaES</b> — Calculadoras gratuitas para España, sin registro. Los cálculos son estimaciones orientativas y no sustituyen el asesoramiento de un profesional ni los simuladores oficiales.</p>
+<p><a href="sobre.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad</a> · <a href="index.html">Todas las herramientas</a></p></div></footer>
+</body></html>

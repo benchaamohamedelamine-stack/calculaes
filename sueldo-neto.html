@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de sueldo neto 2026 | CalculaES</title>
+<meta name="description" content="Calcula tu sueldo neto mensual en España con la Seguridad Social y el IRPF de 2026, en 12 o 14 pagas.">
+<link rel="canonical" href="https://benchaamohamedelamine-stack.github.io/calculaes/sueldo-neto.html">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#14202e;--muted:#5a6b7d;--brand:#0b6e4f;--brand2:#095c42;--line:#e3e9ef;--accent:#f2b705}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1020px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--ink)}.logo span{color:var(--brand)}
+.nav nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.wrap{max-width:1020px;margin:auto;padding:20px 16px 48px}
+.hero{padding:18px 0 6px}.hero h1{font-size:30px;margin:0 0 6px}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:block;color:var(--ink)}
+.tile:hover{border-color:var(--brand);text-decoration:none}.tile b{font-size:17px}.tile p{color:var(--muted);margin:6px 0 0;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
+button:hover{background:var(--brand2)}
+.result{background:#eef7f2;border:1px solid #cfe6da;border-radius:12px;padding:16px;margin-top:16px}
+.big{font-size:28px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.note{color:var(--muted);font-size:13px}
+.cta{background:#fff8e1;border:1px solid #f0df9a;border-radius:12px;padding:16px;margin-top:16px}
+.cta b{font-size:16px}
+footer{border-top:1px solid var(--line);background:var(--card);padding:20px 16px;color:var(--muted);font-size:13px}
+footer .wrap{padding:0}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}
+@media print{header,footer,.no-print{display:none}.card{border:0}}
+</style></head><body>
+<header><div class="nav"><a class="logo" href="index.html">Calcula<span>ES</span></a>
+<nav><a href="sueldo-neto.html">Sueldo neto</a><a href="hipoteca.html">Hipoteca</a><a href="iva.html">IVA</a><a href="factura.html">Facturas</a><a href="json-csv.html">JSON a CSV</a></nav></div></header>
+<main class="wrap"><section class="hero"><h1>Calculadora de sueldo neto 2026</h1>
+<p>De sueldo bruto a neto en España: cotizaciones de la Seguridad Social y retención del IRPF de 2026, en 12 o 14 pagas.</p></section>
+<section class="card">
+<label for="bruto">Sueldo bruto anual (€)</label><input id="bruto" type="number" value="30000" min="0" step="100">
+<div class="row"><div><label for="pagas">Pagas al año</label><select id="pagas"><option value="14">14 pagas</option><option value="12">12 pagas</option></select></div>
+<div><label for="hijos">Hijos menores de 25 a tu cargo</label><input id="hijos" type="number" value="0" min="0" max="10"></div></div>
+<div class="row"><div><label for="hijos3">De ellos, menores de 3 años</label><input id="hijos3" type="number" value="0" min="0" max="10"></div>
+<div><label for="contrato">Tipo de contrato</label><select id="contrato"><option value="indefinido">Indefinido</option><option value="temporal">Temporal</option></select></div></div>
+<button onclick="calcSueldo()">Calcular sueldo neto</button>
+<div class="result" id="res" aria-live="polite"></div>
+<p class="note">Estimación para residente fiscal en territorio común, un solo pagador y sin otras rentas. La retención real depende también de tu comunidad autónoma, edad, discapacidad y del modelo 145.</p>
+</section>
+<section class="card"><h2>Cómo se calcula tu sueldo neto</h2>
+<p>De tu sueldo bruto se descuentan dos cosas. Primero, tus cotizaciones a la Seguridad Social: en 2026 son el 6,50% de tu base en un contrato indefinido (4,70% contingencias comunes, 1,55% desempleo, 0,10% formación profesional y 0,15% del mecanismo de equidad intergeneracional), con una base máxima de 5.101,20 € al mes. En contratos temporales el desempleo es el 1,60% y el total sube al 6,55%.</p>
+<p>Segundo, la retención del IRPF. Se parte del rendimiento neto (bruto menos cotizaciones), se restan 2.000 € de otros gastos deducibles y, si tu rendimiento neto no supera 14.852 €, una reducción de 7.302 € que se reduce progresivamente hasta desaparecer en 19.747,50 €. Sobre esa base se aplica la escala de retención (del 19% al 47%) y se resta la escala aplicada a tu mínimo personal y familiar: 5.550 € por ti, 2.400 € por el primer hijo, 2.700 € por el segundo, 4.000 € por el tercero y 4.500 € por cada siguiente, más 2.800 € por cada hijo menor de 3 años. El resultado, dividido entre tu bruto anual, es tu tipo de retención.</p>
+<p>Ejemplo comprobable: con 30.000 € brutos, soltero y sin hijos, cotizas 1.950 € al año, tu retención es el 16,42% (4.926 €) y tu neto anual es 23.124 €: 1.628,50 € en cada paga ordinaria si cobras en 14 pagas.</p></section>
+<section class='card'><h2>Preguntas frecuentes</h2><details><summary>¿Por qué mi nómina no coincide exactamente?</summary><p>Tu empresa puede aplicar el mínimo de tu comunidad autónoma, prorrateos de pagas extra, dietas, retribuciones en especie u otros ajustes de convenio. Esta calculadora estima la retención estándar de territorio común.</p></details><details><summary>¿Qué diferencia hay entre 12 y 14 pagas?</summary><p>El neto anual es el mismo; con 14 pagas cobras dos pagas extra (junio y diciembre) y la paga mensual ordinaria es menor, porque la Seguridad Social se descuenta igual cada mes.</p></details><details><summary>¿La retención es el impuesto final?</summary><p>No. La retención es un anticipo: el impuesto definitivo se ajusta en la declaración de la Renta, donde pueden aparecer deducciones autonómicas y personales.</p></details></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué mi nómina no coincide exactamente?", "acceptedAnswer": {"@type": "Answer", "text": "Tu empresa puede aplicar el mínimo de tu comunidad autónoma, prorrateos de pagas extra, dietas, retribuciones en especie u otros ajustes de convenio. Esta calculadora estima la retención estándar de territorio común."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre 12 y 14 pagas?", "acceptedAnswer": {"@type": "Answer", "text": "El neto anual es el mismo; con 14 pagas cobras dos pagas extra (junio y diciembre) y la paga mensual ordinaria es menor, porque la Seguridad Social se descuenta igual cada mes."}}, {"@type": "Question", "name": "¿La retención es el impuesto final?", "acceptedAnswer": {"@type": "Answer", "text": "No. La retención es un anticipo: el impuesto definitivo se ajusta en la declaración de la Renta, donde pueden aparecer deducciones autonómicas y personales."}}]}</script>
+<script>
+const fmt=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+function escala(b){const t=[[12450,.19],[20200,.24],[35200,.30],[60000,.37],[300000,.45],[Infinity,.47]];let tax=0,prev=0;for(const[lim,r]of t){if(b<=prev)break;tax+=(Math.min(b,lim)-prev)*r;prev=lim}return tax}
+function calcSueldo(){
+ const bruto=+document.getElementById('bruto').value||0, pagas=+document.getElementById('pagas').value;
+ const hijos=Math.max(0,+document.getElementById('hijos').value||0), h3=Math.min(hijos,Math.max(0,+document.getElementById('hijos3').value||0));
+ const temporal=document.getElementById('contrato').value==='temporal';
+ const baseMes=Math.min(bruto/12,5101.20), tasaSS=temporal?0.0655:0.0650;
+ const ss=baseMes*12*tasaSS, neto=bruto-ss;
+ let red=0; if(neto<=14852)red=7302; else if(neto<19747.50)red=7302*(19747.50-neto)/4895.50;
+ const baseRet=Math.max(0,neto-2000-red);
+ const hijosAmt=[2400,2700,4000,4500]; let minPers=5550; for(let i=0;i<hijos;i++)minPers+=hijosAmt[Math.min(i,3)]; minPers+=2800*h3;
+ let cuota=Math.max(0,escala(baseRet)-escala(minPers));
+ // deducción 2026 por rendimientos del trabajo en rentas bajas (estimación)
+ let ded=0; if(bruto<=17094)ded=590.89; else if(bruto<20048.45)ded=590.89*(20048.45-bruto)/2954.45;
+ cuota=Math.max(0,cuota-ded);
+ let tipo=bruto>0?Math.floor(cuota/bruto*10000)/100:0; cuota=bruto*tipo/100;
+ const netoAnual=bruto-ss-cuota;
+ const ordinaria=pagas===14?(bruto/14-ss/12-cuota/14):netoAnual/12;
+ const extra=pagas===14?(bruto/14-cuota/14):0;
+ document.getElementById('res').innerHTML=`<div class="big">${fmt(ordinaria)} <small>netos por paga</small></div>
+ <table><tr><td>Bruto anual</td><td>${fmt(bruto)}</td></tr>
+ <tr><td>Seguridad Social (${(tasaSS*100).toFixed(2)}%)</td><td>− ${fmt(ss)}</td></tr>
+ <tr><td>Retención IRPF (${tipo.toFixed(2)}%)</td><td>− ${fmt(cuota)}</td></tr>
+ <tr><td><b>Neto anual</b></td><td><b>${fmt(netoAnual)}</b></td></tr>
+ ${pagas===14?`<tr><td>Neto en cada paga extra</td><td>${fmt(extra)}</td></tr>`:''}
+ <tr><td>Media mensual (12 meses)</td><td>${fmt(netoAnual/12)}</td></tr></table>`;
+}
+calcSueldo();
+</script></main>
+<footer><div class="wrap"><p><b>CalculaES</b> — Calculadoras gratuitas para España, sin registro. Los cálculos son estimaciones orientativas y no sustituyen el asesoramiento de un profesional ni los simuladores oficiales.</p>
+<p><a href="sobre.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad</a> · <a href="index.html">Todas las herramientas</a></p></div></footer>
+</body></html>

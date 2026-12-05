@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversor JSON a CSV online | CalculaES</title>
+<meta name="description" content="Convierte JSON a CSV gratis en tu navegador, sin subir archivos ni registrarte.">
+<link rel="canonical" href="https://benchaamohamedelamine-stack.github.io/calculaes/json-csv.html">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#14202e;--muted:#5a6b7d;--brand:#0b6e4f;--brand2:#095c42;--line:#e3e9ef;--accent:#f2b705}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1020px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--ink)}.logo span{color:var(--brand)}
+.nav nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.wrap{max-width:1020px;margin:auto;padding:20px 16px 48px}
+.hero{padding:18px 0 6px}.hero h1{font-size:30px;margin:0 0 6px}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:block;color:var(--ink)}
+.tile:hover{border-color:var(--brand);text-decoration:none}.tile b{font-size:17px}.tile p{color:var(--muted);margin:6px 0 0;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
+button:hover{background:var(--brand2)}
+.result{background:#eef7f2;border:1px solid #cfe6da;border-radius:12px;padding:16px;margin-top:16px}
+.big{font-size:28px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.note{color:var(--muted);font-size:13px}
+.cta{background:#fff8e1;border:1px solid #f0df9a;border-radius:12px;padding:16px;margin-top:16px}
+.cta b{font-size:16px}
+footer{border-top:1px solid var(--line);background:var(--card);padding:20px 16px;color:var(--muted);font-size:13px}
+footer .wrap{padding:0}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}
+@media print{header,footer,.no-print{display:none}.card{border:0}}
+</style></head><body>
+<header><div class="nav"><a class="logo" href="index.html">Calcula<span>ES</span></a>
+<nav><a href="sueldo-neto.html">Sueldo neto</a><a href="hipoteca.html">Hipoteca</a><a href="iva.html">IVA</a><a href="factura.html">Facturas</a><a href="json-csv.html">JSON a CSV</a></nav></div></header>
+<main class="wrap"><section class="hero"><h1>Conversor JSON a CSV</h1>
+<p>Pega un array JSON de objetos y descárgalo como CSV. La conversión ocurre en tu navegador: tus datos no se suben a ningún servidor.</p></section>
+<section class="card">
+<label for="json">JSON (array de objetos)</label>
+<textarea id="json" rows="8">[{"nombre":"Ana","ciudad":"Madrid","ventas":12},{"nombre":"Luis","ciudad":"Valencia","ventas":7}]</textarea>
+<button onclick="conv()">Convertir a CSV</button>
+<div class="result" id="res" aria-live="polite"></div></section>
+<section class="card"><h2>Cuándo necesitas pasar JSON a CSV</h2>
+<p>Las APIs y las exportaciones de muchas herramientas entregan datos en JSON, pero para analizarlos en Excel o Google Sheets necesitas filas y columnas. Este conversor toma un array de objetos, usa las claves como cabeceras y genera un CSV con comillas escapadas según el estándar, listo para abrir en tu hoja de cálculo.</p>
+<p>Si tus objetos tienen claves distintas, la cabecera incluirá todas las claves encontradas y las celdas sin valor quedarán vacías. Los valores anidados (objetos o arrays dentro de una celda) se convierten a texto JSON para que no pierdas información. Para archivos muy grandes, el límite práctico es la memoria de tu navegador.</p></section>
+<section class='card'><h2>Preguntas frecuentes</h2><details><summary>¿Mis datos se suben a un servidor?</summary><p>No. Todo el proceso se ejecuta con JavaScript en tu navegador y el archivo se genera localmente.</p></details><details><summary>¿Qué formato JSON acepta?</summary><p>Un array de objetos, por ejemplo [{...},{...}]. Si pegas un solo objeto, también se convierte como una única fila.</p></details><details><summary>¿Puedo abrir el CSV en Excel?</summary><p>Sí. Se genera con codificación UTF-8 y comillas estándar; Excel y Google Sheets lo abren directamente.</p></details></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Mis datos se suben a un servidor?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo el proceso se ejecuta con JavaScript en tu navegador y el archivo se genera localmente."}}, {"@type": "Question", "name": "¿Qué formato JSON acepta?", "acceptedAnswer": {"@type": "Answer", "text": "Un array de objetos, por ejemplo [{...},{...}]. Si pegas un solo objeto, también se convierte como una única fila."}}, {"@type": "Question", "name": "¿Puedo abrir el CSV en Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Se genera con codificación UTF-8 y comillas estándar; Excel y Google Sheets lo abren directamente."}}]}</script>
+<script>
+function esc(x){if(x===null||x===undefined)return'';let s=typeof x==='object'?JSON.stringify(x):String(x);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function conv(){
+ const res=document.getElementById('res');
+ try{
+  let data=JSON.parse(document.getElementById('json').value);
+  if(!Array.isArray(data))data=[data];
+  const keys=[...new Set(data.flatMap(o=>Object.keys(o)))];
+  const csv=[keys.join(',')].concat(data.map(o=>keys.map(k=>esc(o[k])).join(','))).join('\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+  res.innerHTML=`<p><b>${data.length} filas · ${keys.length} columnas</b></p><p><a href="${url}" download="datos.csv">Descargar datos.csv</a></p><pre style="overflow:auto">${csv.replace(/</g,'&lt;')}</pre>`;
+ }catch(e){res.innerHTML='<p>JSON no válido: '+e.message+'</p>'}
+}
+conv();
+</script></main>
+<footer><div class="wrap"><p><b>CalculaES</b> — Calculadoras gratuitas para España, sin registro. Los cálculos son estimaciones orientativas y no sustituyen el asesoramiento de un profesional ni los simuladores oficiales.</p>
+<p><a href="sobre.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad</a> · <a href="index.html">Todas las herramientas</a></p></div></footer>
+</body></html>
