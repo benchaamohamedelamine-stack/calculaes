@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de finiquito e indemnización | CalculaES</title>
+<meta name="description" content="Calcula tu finiquito en España: días trabajados, vacaciones no disfrutadas, pagas extra e indemnización por despido.">
+<link rel="canonical" href="https://benchaamohamedelamine-stack.github.io/calculaes/finiquito.html">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#14202e;--muted:#5a6b7d;--brand:#0b6e4f;--brand2:#095c42;--line:#e3e9ef;--accent:#f2b705}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1020px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--ink)}.logo span{color:var(--brand)}
+.nav nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.wrap{max-width:1020px;margin:auto;padding:20px 16px 48px}
+.hero{padding:18px 0 6px}.hero h1{font-size:30px;margin:0 0 6px}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:block;color:var(--ink)}
+.tile:hover{border-color:var(--brand);text-decoration:none}.tile b{font-size:17px}.tile p{color:var(--muted);margin:6px 0 0;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
+button:hover{background:var(--brand2)}
+.result{background:#eef7f2;border:1px solid #cfe6da;border-radius:12px;padding:16px;margin-top:16px}
+.big{font-size:28px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.note{color:var(--muted);font-size:13px}
+.cta{background:#fff8e1;border:1px solid #f0df9a;border-radius:12px;padding:16px;margin-top:16px}
+.cta b{font-size:16px}
+footer{border-top:1px solid var(--line);background:var(--card);padding:20px 16px;color:var(--muted);font-size:13px}
+footer .wrap{padding:0}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}
+@media print{header,footer,.no-print{display:none}.card{border:0}}
+</style></head><body>
+<header><div class="nav"><a class="logo" href="index.html">Calcula<span>ES</span></a>
+<nav><a href="sueldo-neto.html">Sueldo neto</a><a href="finiquito.html">Finiquito</a><a href="hipoteca.html">Hipoteca</a><a href="iva.html">IVA</a><a href="factura.html">Facturas</a><a href="json-csv.html">JSON a CSV</a></nav></div></header>
+<main class="wrap"><section class="hero"><h1>Calculadora de finiquito e indemnización</h1>
+<p>Cuánto te debe la empresa al terminar tu contrato: días trabajados, vacaciones no disfrutadas, pagas extra e indemnización según la causa de extinción.</p></section>
+<section class="card">
+<div class="row"><div><label for="mensual">Salario bruto mensual ordinario (€)</label><input id="mensual" type="number" value="2500" min="0" step="10"></div>
+<div><label for="pagas">Pagas extraordinarias</label><select id="pagas"><option value="14">2 pagas extra aparte (14 pagas)</option><option value="12">Prorrateadas en la nómina (12 pagas)</option></select></div></div>
+<div class="row"><div><label for="extra">Importe de cada paga extra (€)</label><input id="extra" type="number" value="1500" min="0" step="10"></div>
+<div><label for="causa">Causa de extinción</label><select id="causa"><option value="objetivo">Despido objetivo o colectivo (20 días/año)</option><option value="improcedente">Despido improcedente (33 días/año)</option><option value="temporal">Fin de contrato temporal (12 días/año)</option><option value="voluntaria">Baja voluntaria (sin indemnización)</option><option value="disciplinario">Despido disciplinario procedente (sin indemnización)</option></select></div></div>
+<div class="row"><div><label for="inicio">Fecha de inicio del contrato</label><input id="inicio" type="date" value="2016-02-02"></div>
+<div><label for="baja">Fecha de baja (último día)</label><input id="baja" type="date" value="2026-08-20"></div></div>
+<div class="row"><div><label for="vacd">Vacaciones disfrutadas este año (días)</label><input id="vacd" type="number" value="0" min="0" step="0.5"></div>
+<div><label for="vaca">Vacaciones anuales de tu convenio (días naturales)</label><input id="vaca" type="number" value="30" min="0" step="1"></div></div>
+<div class="row"><div><label for="cobrados">Días del mes de la baja ya cobrados</label><input id="cobrados" type="number" value="0" min="0" max="30" step="1"></div>
+<div><label for="otros">Otros importes pendientes (€)</label><input id="otros" type="number" value="0" min="0" step="1"></div></div>
+<button onclick="calcFin()">Calcular finiquito</button>
+<div class="result" id="res" aria-live="polite"></div>
+<p class="note">Importes brutos orientativos. El salario, las vacaciones y las pagas tributan en el IRPF y las vacaciones cotizan a la Seguridad Social; la indemnización legal obligatoria está exenta de IRPF hasta 180.000 €. Tu convenio puede mejorar estas cifras.</p>
+</section>
+<section class="card"><h2>Finiquito e indemnización no son lo mismo</h2>
+<p>El <b>finiquito</b> es la liquidación de lo que ya has ganado y aún no has cobrado, y te corresponde siempre, sea cual sea la causa de la baja: el salario de los días trabajados del último mes, las vacaciones devengadas y no disfrutadas y la parte proporcional de las pagas extraordinarias no prorrateadas. La empresa debe proponerte esa liquidación al extinguirse el contrato (art. 49.2 del Estatuto de los Trabajadores). La <b>indemnización</b>, en cambio, es una compensación adicional que solo procede en algunas extinciones.</p>
+<p><b>Días trabajados.</b> Se pagan a salario mensual ÷ 30 por cada día sin cobrar del mes de la baja. <b>Vacaciones.</b> El mínimo legal es de 30 días naturales al año (art. 38), es decir, 2,5 días por mes trabajado; los días generados este año y no disfrutados se pagan al salario diario (salario anual ÷ 365, redondeado a céntimos). <b>Pagas extra.</b> Si no están prorrateadas, cada paga se devenga por semestres —la de verano de enero a junio y la de Navidad de julio a diciembre, salvo que tu convenio fije otro devengo— y en el finiquito entra la fracción del semestre en curso.</p>
+<p><b>Indemnización.</b> Al terminar un contrato temporal corresponden 12 días de salario por año (art. 49.1.c, salvo contratos formativos y de sustitución); en el despido objetivo o colectivo, 20 días por año con un máximo de 12 mensualidades (art. 53.1.b); y en el despido improcedente, 33 días por año con un máximo de 24 mensualidades (art. 56.1), con un tramo de 45 días por el tiempo anterior al 12 de febrero de 2012 en contratos antiguos (disposición transitoria undécima). Los periodos inferiores a un año se prorratean por meses. En la baja voluntaria y en el despido disciplinario procedente no hay indemnización, pero el finiquito se cobra igual.</p>
+<p>Ejemplo comprobable: salario mensual de 2.500 € con dos pagas extra de 1.500 € (33.000 € al año, salario diario 90,41 €), baja el 20 de agosto sin vacaciones disfrutadas y despido objetivo con 127 meses de antigüedad prorrateada. Salario de agosto: 1.666,67 €; vacaciones: 19,17 días × 90,41 € = 1.733,16 €; paga de Navidad devengada: 416,67 €. Finiquito: 3.816,50 €. Indemnización: 90,41 € × 20 × 127/12 = 19.136,78 €. Total: 22.953,28 €. Son los valores que trae la calculadora al abrirla.</p>
+<p>Si no estás de acuerdo con la liquidación, puedes firmar «no conforme» para cobrar sin renunciar a reclamar la diferencia: el plazo general para reclamar cantidades es de un año (art. 59.2) y el despido se impugna en 20 días hábiles. Ante cualquier duda, acude a un sindicato, un graduado social o un abogado laboralista antes de firmar.</p></section>
+<aside class="cta"><b>¿Te planteas trabajar por tu cuenta tras la baja?</b>
+<p>Si vas a emprender o a ofrecer servicios como autónomo, puedes crear tu página de ventas, tu lista de correo y tus cursos gratis con systeme.io, sin pagar varias herramientas por separado.</p>
+<p><a href="https://systeme.io/es?sa=sa02881925686249b2eb580399a48688a55815559a" rel="sponsored noopener" target="_blank">Crear mi cuenta gratuita →</a></p>
+<p class="note">Enlace de afiliado: si te suscribes a un plan de pago, recibimos una comisión sin coste extra para ti.</p></aside><section class='card'><h2>Preguntas frecuentes</h2><details><summary>¿El finiquito se cobra también si me voy yo?</summary><p>Sí. El finiquito (días trabajados, vacaciones y pagas devengadas) se cobra en cualquier extinción, incluida la baja voluntaria. Lo que no hay en la baja voluntaria es indemnización.</p></details><details><summary>¿Qué pasa si he disfrutado más vacaciones de las generadas?</summary><p>La calculadora muestra el exceso como importe negativo: la empresa puede descontar los días disfrutados de más, según lo que prevea tu convenio o tu acuerdo con ella.</p></details><details><summary>¿La indemnización paga IRPF?</summary><p>La indemnización en la cuantía obligatoria del Estatuto de los Trabajadores está exenta de IRPF hasta 180.000 € (art. 7.e de la Ley del IRPF). El finiquito sí tributa como salario.</p></details><details><summary>¿Cuándo debe pagarme la empresa?</summary><p>La propuesta de liquidación debe entregarse al extinguirse el contrato y el pago hacerse en esa fecha; el retraso genera intereses de demora del 10% anual sobre lo adeudado (art. 29.3).</p></details></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El finiquito se cobra también si me voy yo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El finiquito (días trabajados, vacaciones y pagas devengadas) se cobra en cualquier extinción, incluida la baja voluntaria. Lo que no hay en la baja voluntaria es indemnización."}}, {"@type": "Question", "name": "¿Qué pasa si he disfrutado más vacaciones de las generadas?", "acceptedAnswer": {"@type": "Answer", "text": "La calculadora muestra el exceso como importe negativo: la empresa puede descontar los días disfrutados de más, según lo que prevea tu convenio o tu acuerdo con ella."}}, {"@type": "Question", "name": "¿La indemnización paga IRPF?", "acceptedAnswer": {"@type": "Answer", "text": "La indemnización en la cuantía obligatoria del Estatuto de los Trabajadores está exenta de IRPF hasta 180.000 € (art. 7.e de la Ley del IRPF). El finiquito sí tributa como salario."}}, {"@type": "Question", "name": "¿Cuándo debe pagarme la empresa?", "acceptedAnswer": {"@type": "Answer", "text": "La propuesta de liquidación debe entregarse al extinguirse el contrato y el pago hacerse en esa fecha; el retraso genera intereses de demora del 10% anual sobre lo adeudado (art. 29.3)."}}]}</script>
+<script>
+const fmt=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+const r2=n=>Math.round(n*100)/100;
+function pd(id){const v=document.getElementById(id).value.split('-').map(Number);return{y:v[0],m:v[1],d:v[2]}}
+function cmp(a,b){return(a.y-b.y)||(a.m-b.m)||(a.d-b.d)}
+function maxd(a,b){return cmp(a,b)>=0?a:b}
+function dim(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate()}
+function mesesEq(a,b){
+ if(cmp(b,a)<0)return 0;
+ const diff=(b.y-a.y)*12+(b.m-a.m);
+ if(diff===0)return Math.min(30,b.d-a.d+1)/30;
+ const diasA=Math.min(30,dim(a.y,a.m)-a.d+1);
+ return diasA/30+(diff-1)+Math.min(30,b.d)/30;
+}
+function mesesProrr(a,b){
+ if(cmp(b,a)<0)return 0;
+ const diff=(b.y-a.y)*12+(b.m-a.m);
+ if(diff===0)return 1;
+ return b.d>a.d?diff+1:diff;
+}
+function calcFin(){
+ const mensual=+document.getElementById('mensual').value||0, pagas=+document.getElementById('pagas').value;
+ const extra=+document.getElementById('extra').value||0, causa=document.getElementById('causa').value;
+ const inicio=pd('inicio'), baja=pd('baja');
+ const vacd=+document.getElementById('vacd').value||0, vaca=+document.getElementById('vaca').value||0;
+ const cobrados=+document.getElementById('cobrados').value||0, otros=+document.getElementById('otros').value||0;
+ const anual=pagas===14?mensual*12+extra*2:mensual*12;
+ const diario=r2(anual/365);
+ const diasMes=Math.max(0,Math.min(30,baja.d)-cobrados);
+ const salarioPend=r2(mensual/30*diasMes);
+ const anchorVac=maxd({y:baja.y,m:1,d:1},inicio);
+ const diasVacGen=r2(mesesEq(anchorVac,baja)*vaca/12);
+ const diasVacPend=r2(diasVacGen-vacd);
+ const importeVac=r2(diasVacPend*diario);
+ let importePaga=0, mesesPaga=0;
+ if(pagas===14){
+  const sem=baja.m<=6?{y:baja.y,m:1,d:1}:{y:baja.y,m:7,d:1};
+  mesesPaga=Math.min(6,mesesEq(maxd(sem,inicio),baja));
+  importePaga=r2(extra*mesesPaga/6);
+ }
+ const finiquito=r2(salarioPend+importeVac+importePaga+otros);
+ const mesesAnt=mesesProrr(inicio,baja);
+ const diasPorAno={temporal:12,objetivo:20,improcedente:33,voluntaria:0,disciplinario:0}[causa];
+ let diasInd=diasPorAno*mesesAnt/12, tope=null, notaTope='';
+ const mensualidad=anual/12;
+ if(causa==='objetivo'){tope=12*mensualidad}
+ if(causa==='improcedente'){
+  const corte={y:2012,m:2,d:12};
+  if(cmp(inicio,corte)<0){
+   const mAntes=mesesProrr(inicio,{y:2012,m:2,d:11}), mDespues=Math.max(0,mesesAnt-mAntes);
+   const dAntes=45*mAntes/12;
+   diasInd=dAntes+33*mDespues/12;
+   const capDias=Math.max(720,Math.min(dAntes,1260));
+   tope=capDias*diario;
+   notaTope=' (tramo anterior a 2012 a 45 días/año)';
+  }else{tope=24*mensualidad}
+ }
+ let importeInd=r2(diasInd*diario), capado=false;
+ if(tope!==null&&importeInd>r2(tope)){importeInd=r2(tope);capado=true}
+ const total=r2(finiquito+importeInd);
+ document.getElementById('res').innerHTML=`<div class="big">${fmt(total)} <small>brutos en total</small></div>
+ <table><tr><td>Salario diario (anual ÷ 365)</td><td>${fmt(diario)}</td></tr>
+ <tr><td>Días trabajados sin cobrar (${diasMes})</td><td>${fmt(salarioPend)}</td></tr>
+ <tr><td>Vacaciones: ${diasVacGen.toFixed(2)} generadas − ${vacd} disfrutadas = ${diasVacPend.toFixed(2)} días</td><td>${fmt(importeVac)}</td></tr>
+ ${pagas===14?`<tr><td>Paga extra devengada (${mesesPaga.toFixed(2)} de 6 meses)</td><td>${fmt(importePaga)}</td></tr>`:''}
+ ${otros?`<tr><td>Otros importes pendientes</td><td>${fmt(otros)}</td></tr>`:''}
+ <tr><td><b>Finiquito</b></td><td><b>${fmt(finiquito)}</b></td></tr>
+ <tr><td>Indemnización (${diasInd.toFixed(2)} días de salario, ${mesesAnt} meses prorrateados${notaTope})</td><td>${fmt(importeInd)}</td></tr>
+ ${capado?`<tr><td colspan="2" class="note">Indemnización limitada por el tope legal de mensualidades.</td></tr>`:''}
+ <tr><td><b>Total a percibir</b></td><td><b>${fmt(total)}</b></td></tr></table>`;
+}
+calcFin();
+</script></main>
+<footer><div class="wrap"><p><b>CalculaES</b> — Calculadoras gratuitas para España, sin registro. Los cálculos son estimaciones orientativas y no sustituyen el asesoramiento de un profesional ni los simuladores oficiales.</p>
+<p><a href="sobre.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad</a> · <a href="index.html">Todas las herramientas</a></p></div></footer>
+</body></html>
