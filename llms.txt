@@ -1,0 +1,16 @@
+# CalculaES
+
+> Calculadoras gratuitas para España (2026), sin registro; los cálculos se hacen en el navegador.
+
+## Herramientas
+- [Calculadora de sueldo neto 2026](https://benchaamohamedelamine-stack.github.io/calculaes/sueldo-neto.html)
+- [Calculadora de finiquito e indemnización](https://benchaamohamedelamine-stack.github.io/calculaes/finiquito.html)
+- [Calculadora de cuota de autónomo 2026](https://benchaamohamedelamine-stack.github.io/calculaes/cuota-autonomo.html)
+- [Calculadora de hipoteca](https://benchaamohamedelamine-stack.github.io/calculaes/hipoteca.html)
+- [Calculadora de IVA](https://benchaamohamedelamine-stack.github.io/calculaes/iva.html)
+- [Generador de facturas gratis](https://benchaamohamedelamine-stack.github.io/calculaes/factura.html)
+- [Conversor JSON a CSV online](https://benchaamohamedelamine-stack.github.io/calculaes/json-csv.html)
+
+## Información
+- [Sobre nosotros](https://benchaamohamedelamine-stack.github.io/calculaes/sobre.html)
+- [Privacidad](https://benchaamohamedelamine-stack.github.io/calculaes/privacidad.html)
