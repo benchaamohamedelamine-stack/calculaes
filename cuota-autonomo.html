@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de cuota de autónomo 2026 | CalculaES</title>
+<meta name="description" content="Calcula tu cuota de autónomo 2026 según tus rendimientos netos: tramo, base mínima y máxima y cuota mensual.">
+<link rel="canonical" href="https://benchaamohamedelamine-stack.github.io/calculaes/cuota-autonomo.html">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#14202e;--muted:#5a6b7d;--brand:#0b6e4f;--brand2:#095c42;--line:#e3e9ef;--accent:#f2b705}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1020px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--ink)}.logo span{color:var(--brand)}
+.nav nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.wrap{max-width:1020px;margin:auto;padding:20px 16px 48px}
+.hero{padding:18px 0 6px}.hero h1{font-size:30px;margin:0 0 6px}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:block;color:var(--ink)}
+.tile:hover{border-color:var(--brand);text-decoration:none}.tile b{font-size:17px}.tile p{color:var(--muted);margin:6px 0 0;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
+button:hover{background:var(--brand2)}
+.result{background:#eef7f2;border:1px solid #cfe6da;border-radius:12px;padding:16px;margin-top:16px}
+.big{font-size:28px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.note{color:var(--muted);font-size:13px}
+.cta{background:#fff8e1;border:1px solid #f0df9a;border-radius:12px;padding:16px;margin-top:16px}
+.cta b{font-size:16px}
+footer{border-top:1px solid var(--line);background:var(--card);padding:20px 16px;color:var(--muted);font-size:13px}
+footer .wrap{padding:0}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}
+@media print{header,footer,.no-print{display:none}.card{border:0}}
+</style></head><body>
+<header><div class="nav"><a class="logo" href="index.html">Calcula<span>ES</span></a>
+<nav><a href="sueldo-neto.html">Sueldo neto</a><a href="finiquito.html">Finiquito</a><a href="cuota-autonomo.html">Cuota autónomo</a><a href="hipoteca.html">Hipoteca</a><a href="iva.html">IVA</a><a href="factura.html">Facturas</a><a href="json-csv.html">JSON a CSV</a></nav></div></header>
+<main class="wrap"><section class="hero"><h1>Calculadora de cuota de autónomo 2026</h1>
+<p>Desde 2023 cotizas según tus rendimientos netos reales. Calcula tu tramo de 2026, tu base mínima y máxima y la cuota mensual que te corresponde.</p></section>
+<section class="card">
+<div class="row"><div><label for="rend">Rendimiento neto anual de tu actividad (€)</label><input id="rend" type="number" value="26000" min="0" step="100"></div>
+<div><label for="cuotas">Cuotas de autónomo ya pagadas en el año (€)</label><input id="cuotas" type="number" value="3631.80" min="0" step="10"></div></div>
+<div class="row"><div><label for="tipoaut">Tipo de autónomo</label><select id="tipoaut"><option value="7">Autónomo persona física (7% gastos genéricos)</option><option value="3">Autónomo societario (3% gastos genéricos)</option></select></div>
+<div><label for="meses">Meses de alta en el año</label><input id="meses" type="number" value="12" min="1" max="12" step="1"></div></div>
+<label for="base">Base de cotización que quieres elegir (€/mes, 0 = la mínima de tu tramo)</label><input id="base" type="number" value="0" min="0" step="10">
+<button onclick="calcAut()">Calcular mi cuota</button>
+<div class="result" id="res" aria-live="polite"></div>
+<p class="note">Estimación para estimación directa con las tablas de 2026 (Orden PJC/297/2026, art. 18). No incluye tarifa plana, bonificaciones ni pluriactividad. La cuota definitiva la fija la Tesorería tras la regularización anual.</p>
+</section>
+<section class="card"><h2>Cómo se calcula la cuota de autónomo en 2026</h2>
+<p>El sistema de cotización por ingresos reales (Real Decreto-ley 13/2022, art. 308 de la Ley General de la Seguridad Social) funciona en tres pasos: eliges una base provisional según los rendimientos que prevés, pagas la cuota mensual de esa base y, al año siguiente, la Tesorería regulariza con los rendimientos reales de tu declaración de la Renta. Si cotizaste por debajo de la base mínima de tu tramo te reclaman la diferencia; si cotizaste por encima de la máxima, te la devuelven de oficio.</p>
+<p><b>El rendimiento que cuenta</b> no es exactamente el de tu Renta. En estimación directa se parte del rendimiento neto (ingresos menos gastos deducibles), se le <b>suman las cuotas de autónomo pagadas</b> —en la Renta son gasto deducible, pero para cotizar se vuelven a añadir— y se resta un <b>7% de gastos genéricos</b> (3% si eres autónomo societario). El resultado, dividido entre los meses de alta, es tu rendimiento neto mensual y te sitúa en uno de los 15 tramos: 3 de la tabla reducida y 12 de la tabla general.</p>
+<p><b>La cuota</b> es tu base elegida multiplicada por el <b>31,50%</b> en 2026: 28,30% de contingencias comunes, 1,30% de contingencias profesionales, 0,90% de cese de actividad, 0,10% de formación profesional y 0,90% del mecanismo de equidad intergeneracional. Puedes elegir cualquier base entre la mínima de tu tramo y la máxima del régimen, 5.101,20 € al mes en 2026; cotizar por una base mayor mejora tus prestaciones de baja, cese y jubilación, pero no te devuelven nada si está dentro de tu tramo.</p>
+<p>Ejemplo comprobable: rendimiento neto de 26.000 € con 3.631,80 € de cuotas pagadas. Rendimiento computable: 29.631,80 €; menos el 7% de gastos genéricos, 27.557,57 € al año, es decir, 2.296,46 € al mes. Eso es el tramo 6 de la tabla general (de 2.030 a 2.330 €), con base mínima de 1.274,51 € y cuota mínima de 401,47 € al mes. Son los valores que trae la calculadora al abrirla.</p>
+<p>Puedes cambiar tu base hasta seis veces al año en Import@ss, con efecto desde el primer día del bimestre siguiente, declarando el rendimiento que prevés. Si te das de alta por primera vez (o no lo has estado en los dos años anteriores), la cuota reducida es de 80 € al mes durante los primeros 12 meses —88,64 € con el mecanismo de equidad intergeneracional—, prorrogable otros 12 si prevés ganar menos que el salario mínimo. Y ojo: si no presentas la Renta o no declaras ingresos de la actividad, tu base definitiva pasa a ser la mínima del grupo 7 del Régimen General, 1.424,40 € en 2026.</p></section>
+<aside class="cta"><b>¿Vendes servicios o productos online?</b>
+<p>Crea tu página de ventas, tu lista de correo y tus cursos gratis con systeme.io, sin pagar varias herramientas por separado.</p>
+<p><a href="https://systeme.io/es?sa=sa02881925686249b2eb580399a48688a55815559a" rel="sponsored noopener" target="_blank">Crear mi cuenta gratuita →</a></p>
+<p class="note">Enlace de afiliado: si te suscribes a un plan de pago, recibimos una comisión sin coste extra para ti.</p></aside><section class='card'><h2>Preguntas frecuentes</h2><details><summary>¿Qué pasa si elijo una base demasiado baja?</summary><p>Pagas menos cada mes, pero en la regularización te reclaman la diferencia hasta la base mínima de tu tramo real, a pagar en un mes sin recargos. Además, tus prestaciones se calculan con la base que tenías, no con la que te correspondía.</p></details><details><summary>¿Y si elijo una base demasiado alta?</summary><p>Si supera la base máxima de tu tramo, te devuelven la diferencia de oficio, sin intereses. Si está dentro de tu tramo, no hay devolución, pero esa base mayor cuenta para tu baja, tu cese de actividad y tu jubilación.</p></details><details><summary>¿Cuándo puedo cambiar mi base de cotización?</summary><p>Hasta seis veces al año, en Import@ss («Base de cotización y rendimientos»), declarando tu rendimiento previsto. El cambio se aplica desde el primer día del bimestre siguiente a la solicitud.</p></details><details><summary>¿La cuota de autónomo desgrava?</summary><p>Sí. En estimación directa las cuotas pagadas son gasto deducible en el IRPF. Por eso, para calcular el rendimiento a efectos de cotización, se vuelven a sumar al rendimiento neto de la Renta.</p></details></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué pasa si elijo una base demasiado baja?", "acceptedAnswer": {"@type": "Answer", "text": "Pagas menos cada mes, pero en la regularización te reclaman la diferencia hasta la base mínima de tu tramo real, a pagar en un mes sin recargos. Además, tus prestaciones se calculan con la base que tenías, no con la que te correspondía."}}, {"@type": "Question", "name": "¿Y si elijo una base demasiado alta?", "acceptedAnswer": {"@type": "Answer", "text": "Si supera la base máxima de tu tramo, te devuelven la diferencia de oficio, sin intereses. Si está dentro de tu tramo, no hay devolución, pero esa base mayor cuenta para tu baja, tu cese de actividad y tu jubilación."}}, {"@type": "Question", "name": "¿Cuándo puedo cambiar mi base de cotización?", "acceptedAnswer": {"@type": "Answer", "text": "Hasta seis veces al año, en Import@ss («Base de cotización y rendimientos»), declarando tu rendimiento previsto. El cambio se aplica desde el primer día del bimestre siguiente a la solicitud."}}, {"@type": "Question", "name": "¿La cuota de autónomo desgrava?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En estimación directa las cuotas pagadas son gasto deducible en el IRPF. Por eso, para calcular el rendimiento a efectos de cotización, se vuelven a sumar al rendimiento neto de la Renta."}}]}</script>
+<script>
+const fmt=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+const r2=n=>Math.round(n*100)/100;
+const TRAMOS=[
+ ['Reducida 1',670,653.59,718.94],['Reducida 2',900,718.95,900.00],['Reducida 3',1166.69,849.67,1166.70],
+ ['General 1',1300,950.98,1300.00],['General 2',1500,960.78,1500.00],['General 3',1700,960.78,1700.00],
+ ['General 4',1850,1143.79,1850.00],['General 5',2030,1209.15,2030.00],['General 6',2330,1274.51,2330.00],
+ ['General 7',2760,1356.21,2760.00],['General 8',3190,1437.91,3190.00],['General 9',3620,1519.61,3620.00],
+ ['General 10',4050,1601.31,4050.00],['General 11',6000,1732.03,5101.20],['General 12',Infinity,1928.10,5101.20]];
+function calcAut(){
+ const rend=+document.getElementById('rend').value||0, cuotas=+document.getElementById('cuotas').value||0;
+ const gen=+document.getElementById('tipoaut').value/100;
+ const meses=Math.min(12,Math.max(1,+document.getElementById('meses').value||12));
+ const basePedida=+document.getElementById('base').value||0;
+ const computable=r2((rend+cuotas)*(1-gen));
+ const mensual=r2(computable/meses);
+ const tramo=TRAMOS.find(t=>mensual<=t[1])||TRAMOS[TRAMOS.length-1];
+ const cuotaMin=r2(tramo[2]*0.315);
+ let baseElegida=tramo[2], aviso='';
+ if(basePedida>0){
+  baseElegida=Math.min(5101.20,Math.max(tramo[2],basePedida));
+  if(basePedida<tramo[2])aviso='La base pedida está por debajo de la mínima de tu tramo: se usa la mínima, porque la diferencia te la reclamarían en la regularización.';
+  if(basePedida>5101.20)aviso='La base pedida supera la máxima del régimen en 2026 (5.101,20 €): se usa la máxima.';
+ }
+ const cuota=r2(baseElegida*0.315);
+ document.getElementById('res').innerHTML=`<div class="big">${fmt(cuota)} <small>de cuota al mes</small></div>
+ <table><tr><td>Rendimiento computable anual (tras gastos genéricos)</td><td>${fmt(computable)}</td></tr>
+ <tr><td>Rendimiento neto mensual</td><td>${fmt(mensual)}</td></tr>
+ <tr><td>Tramo 2026</td><td>${tramo[0]}</td></tr>
+ <tr><td>Base mínima / máxima de tu tramo</td><td>${fmt(tramo[2])} / ${fmt(tramo[3])}</td></tr>
+ <tr><td>Cuota con la base mínima (31,50%)</td><td>${fmt(cuotaMin)}</td></tr>
+ <tr><td><b>Base elegida</b></td><td><b>${fmt(baseElegida)}</b></td></tr>
+ <tr><td><b>Cuota mensual (31,50% de la base)</b></td><td><b>${fmt(cuota)}</b></td></tr>
+ <tr><td>Cuota anual (${meses} meses)</td><td>${fmt(r2(cuota*meses))}</td></tr></table>
+ ${aviso?`<p class="note">${aviso}</p>`:''}`;
+}
+calcAut();
+</script></main>
+<footer><div class="wrap"><p><b>CalculaES</b> — Calculadoras gratuitas para España, sin registro. Los cálculos son estimaciones orientativas y no sustituyen el asesoramiento de un profesional ni los simuladores oficiales.</p>
+<p><a href="sobre.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad</a> · <a href="index.html">Todas las herramientas</a></p></div></footer>
+</body></html>
