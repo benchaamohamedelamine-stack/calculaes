@@ -3,41 +3,142 @@
 <title>Calculadoras gratuitas para España | CalculaES</title>
 <meta name="description" content="Sueldo neto, finiquito e indemnización, hipoteca, IVA, facturas y conversor JSON a CSV. Gratis y sin registro.">
 <link rel="canonical" href="https://benchaamohamedelamine-stack.github.io/calculaes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadoras gratuitas para España | CalculaES">
+<meta property="og:description" content="Sueldo neto, finiquito e indemnización, hipoteca, IVA, facturas y conversor JSON a CSV. Gratis y sin registro.">
+<meta property="og:url" content="https://benchaamohamedelamine-stack.github.io/calculaes/">
+<meta name="theme-color" content="#0B1F33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%230A7A55'/%3E%3Cpath d='M10 23.5v-6M17 23.5V10.5M24 23.5v-9' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='10' r='2.6' fill='%23F5B81D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f8fa;--card:#fff;--ink:#14202e;--muted:#5a6b7d;--brand:#0b6e4f;--brand2:#095c42;--line:#e3e9ef;--accent:#f2b705}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.nav{max-width:1020px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 16px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;color:var(--ink)}.logo span{color:var(--brand)}
-.nav nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
-.wrap{max-width:1020px;margin:auto;padding:20px 16px 48px}
-.hero{padding:18px 0 6px}.hero h1{font-size:30px;margin:0 0 6px}.hero p{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:block;color:var(--ink)}
-.tile:hover{border-color:var(--brand);text-decoration:none}.tile b{font-size:17px}.tile p{color:var(--muted);margin:6px 0 0;font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
-label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
-button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
-button:hover{background:var(--brand2)}
-.result{background:#eef7f2;border:1px solid #cfe6da;border-radius:12px;padding:16px;margin-top:16px}
-.big{font-size:28px;font-weight:800}
-table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+:root{--bg:#F4F6F8;--card:#FFFFFF;--ink:#0B1F33;--ink2:#16324E;--muted:#54687C;--brand:#0A7A55;--brand-dark:#075C40;--accent:#F5B81D;--line:#DFE7EE;--soft:#EAF4EF;--amber-soft:#FFF7E0;--amber-line:#F0DFA3;--ease:cubic-bezier(0.22,1,0.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--ink);padding:12px 16px;font-weight:700;z-index:50}
+.skip:focus{left:12px;top:12px}
+header{background:var(--ink);position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(11,31,51,.18)}
+.nav{max-width:1120px;margin:auto;display:flex;gap:16px;align-items:center;padding:12px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;letter-spacing:-.02em}
+.logo:hover{text-decoration:none}
+.logo svg{display:block}
+.logo .wordmark span{color:var(--accent)}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{color:#C9D8E6;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;transition:background .3s var(--ease),color .3s var(--ease)}
+.nav nav a:hover{background:rgba(255,255,255,.10);color:#fff;text-decoration:none}
+.nav nav a[aria-current="page"]{background:var(--brand);color:#fff}
+.wrap{max-width:1120px;margin:auto;padding:24px 20px 64px}
+.crumbs{font-size:13px;font-weight:600;color:var(--muted);margin:4px 2px 14px}
+.crumbs a{color:var(--muted)}
+.crumbs a:hover{color:var(--brand)}
+.crumbs .sep{margin:0 8px;color:#A9BAC9}
+.hero{background:var(--ink);color:#fff;border-radius:24px;padding:48px 40px;margin-bottom:24px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;border:48px solid rgba(245,184,29,.14);pointer-events:none}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;max-width:680px;text-wrap:balance;background:linear-gradient(90deg,#FFFFFF,#B9C9D8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#C9D8E6;font-size:18px;margin:0;max-width:680px;text-wrap:pretty;position:relative;z-index:1}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);color:#E7EFF6;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:1}
+.btn{display:inline-block;background:var(--accent);color:var(--ink);font-weight:800;font-size:16px;padding:12px 20px;border-radius:12px;transition:background .3s var(--ease),transform .3s var(--ease)}
+.btn:hover{background:#FFC93C;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.ghost:hover{background:rgba(255,255,255,.10)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:32px 2px 4px}
+.section-head h2{font-size:28px;letter-spacing:-.02em;margin:0}
+.section-head p{color:var(--muted);margin:0;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:block;color:var(--ink);transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.tile:hover{border-color:var(--brand);text-decoration:none;box-shadow:0 12px 32px rgba(11,31,51,.10)}
+.tile .icon{width:48px;height:48px;border-radius:12px;background:var(--soft);color:var(--brand);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.tile .cat{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin:0 0 6px}
+.tile b{font-size:19px;letter-spacing:-.01em;line-height:1.3;display:block;text-wrap:balance}
+.tile p.desc{color:var(--muted);margin:8px 0 0;font-size:15px;text-wrap:pretty}
+.tile .go{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:800;font-size:14px;color:var(--brand)}
+.tile .go svg{transition:transform .3s var(--ease)}
+.tile:hover .go svg{transform:translateX(4px)}
+.tagline{padding:56px 8px 8px;text-align:left}
+.tagline p{font-size:clamp(30px,4.6vw,44px);line-height:1.2;font-weight:800;letter-spacing:-.02em;max-width:820px;margin:0;text-wrap:balance}
+.tagline .w{opacity:.28;transition:opacity .6s var(--ease)}
+.tagline.on .w{opacity:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;margin-top:16px;box-shadow:0 2px 10px rgba(11,31,51,.04)}
+.hero+.card{border-color:#BFE0D2;box-shadow:0 16px 40px rgba(11,31,51,.10)}
+.card h2{font-size:24px;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.card p{max-width:72ch;text-wrap:pretty}
+label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#FBFCFD;color:var(--ink);transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--soft);background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.hero{padding:32px 24px}.card{padding:24px 20px}.nav nav{margin-left:0}.grid{grid-template-columns:1fr}}
+button{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:14px 20px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;width:100%;margin-top:20px;box-shadow:0 8px 20px rgba(10,122,85,.25);transition:background .3s var(--ease),transform .3s var(--ease)}
+button:hover{background:var(--brand-dark)}
+button:active{transform:scale(.98)}
+.result{background:var(--ink);color:#E7EFF6;border-radius:16px;padding:24px;margin-top:20px}
+.result .big{font-size:34px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.15}
+.result .big small{font-size:15px;font-weight:700;color:var(--accent)}
+.result table{margin-top:14px}
+.result td,.result th{border-bottom:1px solid rgba(255,255,255,.14);color:#E7EFF6}
+.result td:last-child{font-weight:700;color:#fff}
+.result .note{color:#A9BAC9}
+.result a{color:var(--accent);font-weight:700}
+.result pre{color:#E7EFF6}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
 .note{color:var(--muted);font-size:13px}
-.cta{background:#fff8e1;border:1px solid #f0df9a;border-radius:12px;padding:16px;margin-top:16px}
-.cta b{font-size:16px}
-footer{border-top:1px solid var(--line);background:var(--card);padding:20px 16px;color:var(--muted);font-size:13px}
+.cta{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:16px;padding:28px 32px;margin-top:16px}
+.cta b{font-size:19px;letter-spacing:-.01em}
+.cta p{max-width:72ch}
+.cta a{display:inline-block;background:var(--ink);color:#fff;font-weight:800;padding:11px 18px;border-radius:12px;transition:background .3s var(--ease),transform .3s var(--ease)}
+.cta a:hover{background:var(--ink2);text-decoration:none}
+.cta a:active{transform:scale(.98)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:0}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;font-weight:800;color:var(--brand);line-height:1;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink2)}
+footer{background:var(--ink);color:#A9BAC9;padding:48px 20px 32px;margin-top:24px}
 footer .wrap{padding:0}
-details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}
-@media print{header,footer,.no-print{display:none}.card{border:0}}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+footer .logo{margin-bottom:12px}
+footer p{font-size:14px;max-width:46ch}
+footer h3{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer ul a{color:#C9D8E6;font-size:14px;font-weight:600}
+footer ul a:hover{color:#fff}
+.foot-legal{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.foot-legal a{color:#C9D8E6;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.tagline .w{opacity:1}}
+@media print{header,footer,.no-print,.crumbs{display:none}.card{border:0;box-shadow:none}.hero{background:#fff;color:#000}.hero h1{color:#000;background:none}.hero p{color:#333}}
 </style></head><body>
-<header><div class="nav"><a class="logo" href="index.html">Calcula<span>ES</span></a>
-<nav><a href="sueldo-neto.html">Sueldo neto</a><a href="finiquito.html">Finiquito</a><a href="cuota-autonomo.html">Cuota autónomo</a><a href="hipoteca.html">Hipoteca</a><a href="iva.html">IVA</a><a href="factura.html">Facturas</a><a href="json-csv.html">JSON a CSV</a></nav></div></header>
-<main class="wrap"><section class="hero"><h1>Calculadoras gratuitas para España</h1>
-<p>Calculadoras gratuitas para España, sin registro. Todo se calcula en tu navegador: no pedimos registro ni guardamos tus datos.</p></section>
-<div class="grid"><a class="tile" href="sueldo-neto.html"><b>Calculadora de sueldo neto 2026</b><p>Calcula tu sueldo neto mensual en España: Seguridad Social e IRPF 2026 en 12 o 14 pagas.</p></a><a class="tile" href="finiquito.html"><b>Calculadora de finiquito e indemnización</b><p>Calcula tu finiquito al terminar el contrato: días trabajados, vacaciones, pagas extra e indemnización por despido.</p></a><a class="tile" href="cuota-autonomo.html"><b>Calculadora de cuota de autónomo 2026</b><p>Tu tramo y tu cuota mensual de autónomo en 2026 según tus rendimientos netos: bases mínima y máxima y cuota mínima.</p></a><a class="tile" href="hipoteca.html"><b>Calculadora de hipoteca</b><p>Cuota mensual, intereses totales y coste total de tu hipoteca según importe, entrada, tipo y plazo.</p></a><a class="tile" href="iva.html"><b>Calculadora de IVA</b><p>Añade o quita el IVA (21%, 10% o 4%) y obtén base, cuota y total al instante.</p></a><a class="tile" href="factura.html"><b>Generador de facturas gratis</b><p>Crea una factura profesional para autónomos con IVA y retención de IRPF, lista para imprimir o guardar en PDF.</p></a><a class="tile" href="json-csv.html"><b>Conversor JSON a CSV</b><p>Convierte datos JSON a CSV en tu navegador, sin subir archivos a ningún servidor.</p></a></div>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header><div class="nav"><a class="logo" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#0A7A55"/><path d="M10 23.5v-6M17 23.5V10.5M24 23.5v-9" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="10" r="2.6" fill="#F5B81D"/></svg><span class="wordmark">Calcula<span>ES</span></span></a>
+<nav aria-label="Herramientas"><a href="sueldo-neto.html">Sueldo neto</a><a href="finiquito.html">Finiquito</a><a href="cuota-autonomo.html">Cuota autónomo</a><a href="hipoteca.html">Hipoteca</a><a href="iva.html">IVA</a><a href="factura.html">Facturas</a><a href="json-csv.html">JSON a CSV</a></nav></div></header>
+<main class="wrap" id="contenido"><section class="hero"><h1>Calculadoras gratuitas para España</h1>
+<p>Calculadoras gratuitas para España, sin registro. Todo se calcula en tu navegador: no pedimos registro ni guardamos tus datos.</p>
+<div class="actions"><a class="btn" href="#herramientas">Ver las 7 herramientas</a><a class="btn ghost" href="sueldo-neto.html">Sueldo neto 2026</a></div>
+<div class="chips"><span class="chip"><i></i>Actualizado a 2026</span><span class="chip"><i></i>Cifras oficiales</span><span class="chip"><i></i>Sin registro</span><span class="chip"><i></i>100% en tu navegador</span></div></section>
+<div class="section-head" id="herramientas"><h2>Herramientas</h2><p>7 calculadoras · gratis</p></div>
+<div class="grid"><a class="tile" href="sueldo-neto.html"><span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></span><p class="cat">Trabajo</p><b>Calculadora de sueldo neto 2026</b><p class="desc">Calcula tu sueldo neto mensual en España: Seguridad Social e IRPF 2026 en 12 o 14 pagas.</p><span class="go">Calcular ahora <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></a><a class="tile" href="finiquito.html"><span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5M9 13h6M9 17h6"/></svg></span><p class="cat">Trabajo</p><b>Calculadora de finiquito e indemnización</b><p class="desc">Calcula tu finiquito al terminar el contrato: días trabajados, vacaciones, pagas extra e indemnización por despido.</p><span class="go">Calcular ahora <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></a><a class="tile" href="cuota-autonomo.html"><span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="13" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v1.5M3 13h18"/></svg></span><p class="cat">Autónomos</p><b>Calculadora de cuota de autónomo 2026</b><p class="desc">Tu tramo y tu cuota mensual de autónomo en 2026 según tus rendimientos netos: bases mínima y máxima y cuota mínima.</p><span class="go">Calcular ahora <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></a><a class="tile" href="hipoteca.html"><span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 3.5 20.5 11"/><path d="M5.5 9.5V20.5h13V9.5"/><path d="M10 20.5v-5h4v5"/></svg></span><p class="cat">Vivienda</p><b>Calculadora de hipoteca</b><p class="desc">Cuota mensual, intereses totales y coste total de tu hipoteca según importe, entrada, tipo y plazo.</p><span class="go">Calcular ahora <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></a><a class="tile" href="iva.html"><span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg></span><p class="cat">Impuestos</p><b>Calculadora de IVA</b><p class="desc">Añade o quita el IVA (21%, 10% o 4%) y obtén base, cuota y total al instante.</p><span class="go">Calcular ahora <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></a><a class="tile" href="factura.html"><span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h12v19l-2-1.6-2 1.6-2-1.6-2 1.6-2-1.6-2 1.6z"/><path d="M9 8h6M9 12h6"/></svg></span><p class="cat">Negocios</p><b>Generador de facturas gratis</b><p class="desc">Crea una factura profesional para autónomos con IVA y retención de IRPF, lista para imprimir o guardar en PDF.</p><span class="go">Calcular ahora <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></a><a class="tile" href="json-csv.html"><span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span><p class="cat">Datos</p><b>Conversor JSON a CSV</b><p class="desc">Convierte datos JSON a CSV en tu navegador, sin subir archivos a ningún servidor.</p><span class="go">Calcular ahora <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></a></div>
+<section class="tagline" id="tagline"><p>Cuentas claras, sin registro. Cada resultado con su desglose completo para que puedas comprobarlo.</p></section>
+<script>
+(function(){var el=document.getElementById('tagline');if(!el)return;
+var words=el.querySelector('p').textContent.trim().split(/\s+/);
+el.querySelector('p').innerHTML=words.map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+var spans=el.querySelectorAll('.w');
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('on');return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){spans.forEach(function(sp,i){sp.style.transitionDelay=(i*45)+'ms'});el.classList.add('on');io.disconnect()}})},{threshold:.35});
+io.observe(el);})();
+</script>
 <section class="card"><h2>Cómo funcionan</h2>
 <p>Cada herramienta usa las cifras oficiales vigentes en 2026 cuando aplica (cotizaciones de la Seguridad Social, escala de retención del IRPF y tipos de IVA) y muestra el desglose completo para que puedas comprobar el resultado. Son estimaciones orientativas: tu nómina, tu banco o tu asesoría pueden aplicar ajustes por convenio, comunidad autónoma o circunstancias personales.</p>
 <p>Si detectas un error o quieres una herramienta nueva, escríbenos desde la página de contacto indicada en «Sobre nosotros».</p></section>
@@ -45,6 +146,13 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:7
 <p>Crea tu página de ventas, tu lista de correo y tus cursos gratis con systeme.io, sin pagar varias herramientas por separado.</p>
 <p><a href="https://systeme.io/es?sa=sa02881925686249b2eb580399a48688a55815559a" rel="sponsored noopener" target="_blank">Crear mi cuenta gratuita →</a></p>
 <p class="note">Enlace de afiliado: si te suscribes a un plan de pago, recibimos una comisión sin coste extra para ti.</p></aside></main>
-<footer><div class="wrap"><p><b>CalculaES</b> — Calculadoras gratuitas para España, sin registro. Los cálculos son estimaciones orientativas y no sustituyen el asesoramiento de un profesional ni los simuladores oficiales.</p>
-<p><a href="sobre.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad</a> · <a href="index.html">Todas las herramientas</a></p></div></footer>
+<footer><div class="wrap"><div class="foot-grid">
+<div><a class="logo" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#0A7A55"/><path d="M10 23.5v-6M17 23.5V10.5M24 23.5v-9" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="10" r="2.6" fill="#F5B81D"/></svg><span class="wordmark">Calcula<span>ES</span></span></a>
+<p>Calculadoras gratuitas para España, sin registro. Cifras oficiales de 2026, desglose completo de cada cálculo y ningún dato sale de tu navegador.</p></div>
+<div><h3>Herramientas</h3><ul><li><a href="sueldo-neto.html">Sueldo neto</a></li><li><a href="finiquito.html">Finiquito</a></li><li><a href="cuota-autonomo.html">Cuota autónomo</a></li><li><a href="hipoteca.html">Hipoteca</a></li><li><a href="iva.html">IVA</a></li><li><a href="factura.html">Facturas</a></li><li><a href="json-csv.html">JSON a CSV</a></li></ul></div>
+<div><h3>CalculaES</h3><ul><li><a href="index.html#herramientas">Todas las herramientas</a></li><li><a href="sobre.html">Sobre nosotros</a></li><li><a href="privacidad.html">Privacidad</a></li></ul></div>
+</div>
+<div class="foot-legal"><span>Los cálculos son estimaciones orientativas y no sustituyen el asesoramiento de un profesional ni los simuladores oficiales.</span>
+<span><a href="sobre.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad</a></span></div>
+</div></footer>
 </body></html>
