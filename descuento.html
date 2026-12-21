@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de descuento | CalculaES</title>
+<meta name="description" content="Calcula el precio final y el ahorro con uno o dos descuentos acumulados y el porcentaje real de rebaja.">
+<link rel="canonical" href="https://benchaamohamedelamine-stack.github.io/calculaes/descuento.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de descuento | CalculaES">
+<meta property="og:description" content="Calcula el precio final y el ahorro con uno o dos descuentos acumulados y el porcentaje real de rebaja.">
+<meta property="og:url" content="https://benchaamohamedelamine-stack.github.io/calculaes/descuento.html">
+<meta property="og:image" content="https://benchaamohamedelamine-stack.github.io/calculaes/og.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="CalculaES"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Calculadora de descuento | CalculaES"><meta name="twitter:description" content="Calcula el precio final y el ahorro con uno o dos descuentos acumulados y el porcentaje real de rebaja."><meta name="twitter:image" content="https://benchaamohamedelamine-stack.github.io/calculaes/og.svg"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="CalculaES"><link rel="alternate" hreflang="es" href="https://benchaamohamedelamine-stack.github.io/calculaes/descuento.html"><link rel="alternate" hreflang="x-default" href="https://benchaamohamedelamine-stack.github.io/calculaes/descuento.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de descuento", "url": "https://benchaamohamedelamine-stack.github.io/calculaes/descuento.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "CalculaES", "url": "https://benchaamohamedelamine-stack.github.io/calculaes/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://benchaamohamedelamine-stack.github.io/calculaes/"}, {"@type": "ListItem", "position": 2, "name": "Descuento", "item": "https://benchaamohamedelamine-stack.github.io/calculaes/descuento.html"}]}]}</script>
+<meta name="theme-color" content="#0B1F33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%230A7A55'/%3E%3Cpath d='M10 23.5v-6M17 23.5V10.5M24 23.5v-9' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='10' r='2.6' fill='%23F5B81D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6F8;--card:#FFFFFF;--ink:#0B1F33;--ink2:#16324E;--muted:#54687C;--brand:#0A7A55;--brand-dark:#075C40;--accent:#F5B81D;--line:#DFE7EE;--soft:#EAF4EF;--amber-soft:#FFF7E0;--amber-line:#F0DFA3;--ease:cubic-bezier(0.22,1,0.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--ink);padding:12px 16px;font-weight:700;z-index:50}
+.skip:focus{left:12px;top:12px}
+header{background:var(--ink);position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(11,31,51,.18)}
+.nav{max-width:1120px;margin:auto;display:flex;gap:16px;align-items:center;padding:12px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;letter-spacing:-.02em}
+.logo:hover{text-decoration:none}
+.logo svg{display:block}
+.logo .wordmark span{color:var(--accent)}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{color:#C9D8E6;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;transition:background .3s var(--ease),color .3s var(--ease)}
+.nav nav a:hover{background:rgba(255,255,255,.10);color:#fff;text-decoration:none}
+.nav nav a[aria-current="page"]{background:var(--brand);color:#fff}
+.wrap{max-width:1120px;margin:auto;padding:24px 20px 64px}
+.crumbs{font-size:13px;font-weight:600;color:var(--muted);margin:4px 2px 14px}
+.crumbs a{color:var(--muted)}
+.crumbs a:hover{color:var(--brand)}
+.crumbs .sep{margin:0 8px;color:#A9BAC9}
+.hero{background:var(--ink);color:#fff;border-radius:24px;padding:48px 40px;margin-bottom:24px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;border:48px solid rgba(245,184,29,.14);pointer-events:none}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;max-width:680px;text-wrap:balance;background:linear-gradient(90deg,#FFFFFF,#B9C9D8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#C9D8E6;font-size:18px;margin:0;max-width:680px;text-wrap:pretty;position:relative;z-index:1}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);color:#E7EFF6;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:1}
+.btn{display:inline-block;background:var(--accent);color:var(--ink);font-weight:800;font-size:16px;padding:12px 20px;border-radius:12px;transition:background .3s var(--ease),transform .3s var(--ease)}
+.btn:hover{background:#FFC93C;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.ghost:hover{background:rgba(255,255,255,.10)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:32px 2px 4px}
+.section-head h2{font-size:28px;letter-spacing:-.02em;margin:0}
+.section-head p{color:var(--muted);margin:0;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:block;color:var(--ink);transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.tile:hover{border-color:var(--brand);text-decoration:none;box-shadow:0 12px 32px rgba(11,31,51,.10)}
+.tile .icon{width:48px;height:48px;border-radius:12px;background:var(--soft);color:var(--brand);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.tile .cat{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin:0 0 6px}
+.tile b{font-size:19px;letter-spacing:-.01em;line-height:1.3;display:block;text-wrap:balance}
+.tile p.desc{color:var(--muted);margin:8px 0 0;font-size:15px;text-wrap:pretty}
+.tile .go{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:800;font-size:14px;color:var(--brand)}
+.tile .go svg{transition:transform .3s var(--ease)}
+.tile:hover .go svg{transform:translateX(4px)}
+.tagline{padding:56px 8px 8px;text-align:left}
+.tagline p{font-size:clamp(30px,4.6vw,44px);line-height:1.2;font-weight:800;letter-spacing:-.02em;max-width:820px;margin:0;text-wrap:balance}
+.tagline .w{opacity:.28;transition:opacity .6s var(--ease)}
+.tagline.on .w{opacity:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;margin-top:16px;box-shadow:0 2px 10px rgba(11,31,51,.04)}
+.hero+.card{border-color:#BFE0D2;box-shadow:0 16px 40px rgba(11,31,51,.10)}
+.card h2{font-size:24px;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.card p{max-width:72ch;text-wrap:pretty}
+label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#FBFCFD;color:var(--ink);transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--soft);background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.hero{padding:32px 24px}.card{padding:24px 20px}.nav nav{margin-left:0}.grid{grid-template-columns:1fr}}
+button{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:14px 20px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;width:100%;margin-top:20px;box-shadow:0 8px 20px rgba(10,122,85,.25);transition:background .3s var(--ease),transform .3s var(--ease)}
+button:hover{background:var(--brand-dark)}
+button:active{transform:scale(.98)}
+.result{background:var(--ink);color:#E7EFF6;border-radius:16px;padding:24px;margin-top:20px}
+.result .big{font-size:34px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.15}
+.result .big small{font-size:15px;font-weight:700;color:var(--accent)}
+.result table{margin-top:14px}
+.result td,.result th{border-bottom:1px solid rgba(255,255,255,.14);color:#E7EFF6}
+.result td:last-child{font-weight:700;color:#fff}
+.result .note{color:#A9BAC9}
+.result a{color:var(--accent);font-weight:700}
+.result pre{color:#E7EFF6}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+.note{color:var(--muted);font-size:13px}
+.cta{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:16px;padding:28px 32px;margin-top:16px}
+.cta b{font-size:19px;letter-spacing:-.01em}
+.cta p{max-width:72ch}
+.cta a{display:inline-block;background:var(--ink);color:#fff;font-weight:800;padding:11px 18px;border-radius:12px;transition:background .3s var(--ease),transform .3s var(--ease)}
+.cta a:hover{background:var(--ink2);text-decoration:none}
+.cta a:active{transform:scale(.98)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:0}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;font-weight:800;color:var(--brand);line-height:1;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink2)}
+footer{background:var(--ink);color:#A9BAC9;padding:48px 20px 32px;margin-top:24px}
+footer .wrap{padding:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+footer .logo{margin-bottom:12px}
+footer p{font-size:14px;max-width:46ch}
+footer h3{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer ul a{color:#C9D8E6;font-size:14px;font-weight:600}
+footer ul a:hover{color:#fff}
+.foot-legal{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.foot-legal a{color:#C9D8E6;font-weight:600}
+.related{margin-top:32px}.related h2{font-size:20px;letter-spacing:-.02em}.related ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.related li a{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--ink)}.related li a:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.tagline .w{opacity:1}}
+@media print{header,footer,.no-print,.crumbs{display:none}.card{border:0;box-shadow:none}.hero{background:#fff;color:#000}.hero h1{color:#000;background:none}.hero p{color:#333}}
+</style></head><body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header><div class="nav"><a class="logo" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#0A7A55"/><path d="M10 23.5v-6M17 23.5V10.5M24 23.5v-9" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="10" r="2.6" fill="#F5B81D"/></svg><span class="wordmark">Calcula<span>ES</span></span></a>
+<nav aria-label="Herramientas"><a href="sueldo-neto.html">Sueldo neto</a><a href="finiquito.html">Finiquito</a><a href="cuota-autonomo.html">Cuota autónomo</a><a href="hipoteca.html">Hipoteca</a><a href="iva.html">IVA</a><a href="descuento.html" aria-current="page">Descuento</a><a href="factura.html">Facturas</a><a href="json-csv.html">JSON a CSV</a></nav></div></header>
+<main class="wrap" id="contenido"><nav class="crumbs" aria-label="Migas de pan"><a href="index.html">Inicio</a><span class="sep">/</span><a href="index.html#herramientas">Herramientas</a><span class="sep">/</span><span aria-current="page">Descuento</span></nav><section class="hero"><h1>Calculadora de descuento</h1>
+<p>Precio final, ahorro en euros y descuento real cuando se acumulan dos rebajas: un 25% más un 10% extra no es un 35%.</p></section>
+<section class="card">
+<div class="row"><div><label for="precio">Precio original (€)</label><input id="precio" type="number" value="120" min="0" step="0.01"></div>
+<div><label for="dto">Descuento (%)</label><input id="dto" type="number" value="25" min="0" max="100" step="0.5"></div></div>
+<div class="row"><div><label for="dto2">Descuento extra acumulable (%)</label><input id="dto2" type="number" value="10" min="0" max="100" step="0.5"></div>
+<div><label for="uds">Unidades</label><input id="uds" type="number" value="1" min="1" step="1"></div></div>
+<button onclick="calcDto()">Calcular precio final</button>
+<div class="result" id="res" aria-live="polite"></div>
+<p class="note">El segundo descuento se aplica sobre el precio ya rebajado, que es como funcionan los cupones acumulables en la mayoría de tiendas. Si tu cupón se aplica sobre el precio original, suma ambos porcentajes y pon el total en el primer campo.</p>
+</section>
+<section class="card"><h2>Cómo se calcula un descuento (y por qué no se suman)</h2>
+<p>Un descuento del 25% significa que pagas el 75% del precio: precio final = precio original × (1 − 25/100). Sobre 120 €, pagas 90 € y te ahorras 30 €. Hasta ahí, fácil.</p>
+<p>El error más común llega con los descuentos acumulados. Un 25% y después un 10% extra <b>no</b> hacen un 35%: el segundo porcentaje se aplica sobre los 90 € ya rebajados, no sobre los 120 € originales. El cálculo es 120 × 0,75 × 0,90 = 81 €. El ahorro total es de 39 €, un descuento efectivo del 32,5%, no del 35%. Esta calculadora te da ese porcentaje real para que compares ofertas sin engañarte. Son los valores que trae al abrirla.</p>
+<p><b>Promociones por unidades.</b> En un «3×2» pagas 2 de cada 3 unidades: el descuento efectivo es del 33,3% si las tres cuestan lo mismo. En «segunda unidad al 50%» pagas 1,5 de 2: un 25% efectivo. Y ojo con el precio por unidad o por kilo en alimentación: un descuento grande sobre un formato mayor puede salir más caro que el formato pequeño sin rebajar.</p>
+<p><b>El precio tachado tiene reglas en España.</b> Desde 2022, cuando una tienda anuncia una reducción de precio debe mostrar el precio anterior, y ese precio anterior es el más bajo aplicado a ese producto en los 30 días anteriores a la rebaja (art. 20 de la Ley 7/1996 de Ordenación del Comercio Minorista). Si un producto costaba 100 €, bajó a 80 € en el Black Friday y en enero se anuncia a 70 € «antes 100 €», el anuncio incumple la norma: el precio de referencia correcto es 80 € y el descuento real, del 12,5%, no del 30%. Solo se exceptúan los productos puestos a la venta por primera vez y las rebajas de alimentos próximos a caducar.</p>
+<p>Por último, recuerda que el precio que ves en una tienda española ya incluye el IVA. Si comparas con una tienda de fuera de la UE, suma posibles gastos de envío, aduanas e impuestos antes de decidir que el descuento compensa.</p></section>
+<aside class="cta"><b>¿Vendes servicios o productos online?</b>
+<p>Crea tu página de ventas, tu lista de correo y tus cursos gratis con systeme.io, sin pagar varias herramientas por separado.</p>
+<p><a href="https://systeme.io/es?sa=sa02881925686249b2eb580399a48688a55815559a" rel="sponsored noopener" target="_blank">Crear mi cuenta gratuita →</a></p>
+<p class="note">Enlace de afiliado: si te suscribes a un plan de pago, recibimos una comisión sin coste extra para ti.</p></aside><section class='card'><h2>Preguntas frecuentes</h2><details><summary>¿Cómo calculo el porcentaje de descuento entre dos precios?</summary><p>Resta el precio final al original, divide entre el precio original y multiplica por 100. De 120 € a 81 €: (120 − 81) ÷ 120 × 100 = 32,5% de descuento.</p></details><details><summary>¿Un 25% más un 10% extra es un 35%?</summary><p>No. El segundo descuento se aplica sobre el precio ya rebajado: 120 € → 90 € → 81 €. El descuento efectivo es del 32,5%, no del 35%.</p></details><details><summary>¿Qué descuento real es un 3×2?</summary><p>Si las tres unidades cuestan lo mismo, pagas 2 de 3: un 33,3% de descuento efectivo. La «segunda unidad al 50%» equivale a un 25% sobre el total de las dos.</p></details><details><summary>¿Qué precio anterior debe mostrar una tienda en rebajas?</summary><p>El más bajo aplicado a ese producto en los 30 días anteriores a la reducción de precio (art. 20 de la Ley 7/1996), salvo productos nuevos o alimentos próximos a caducar.</p></details></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo el porcentaje de descuento entre dos precios?", "acceptedAnswer": {"@type": "Answer", "text": "Resta el precio final al original, divide entre el precio original y multiplica por 100. De 120 € a 81 €: (120 − 81) ÷ 120 × 100 = 32,5% de descuento."}}, {"@type": "Question", "name": "¿Un 25% más un 10% extra es un 35%?", "acceptedAnswer": {"@type": "Answer", "text": "No. El segundo descuento se aplica sobre el precio ya rebajado: 120 € → 90 € → 81 €. El descuento efectivo es del 32,5%, no del 35%."}}, {"@type": "Question", "name": "¿Qué descuento real es un 3×2?", "acceptedAnswer": {"@type": "Answer", "text": "Si las tres unidades cuestan lo mismo, pagas 2 de 3: un 33,3% de descuento efectivo. La «segunda unidad al 50%» equivale a un 25% sobre el total de las dos."}}, {"@type": "Question", "name": "¿Qué precio anterior debe mostrar una tienda en rebajas?", "acceptedAnswer": {"@type": "Answer", "text": "El más bajo aplicado a ese producto en los 30 días anteriores a la reducción de precio (art. 20 de la Ley 7/1996), salvo productos nuevos o alimentos próximos a caducar."}}]}</script>
+<script>
+const fmt=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+const r2=n=>Math.round(n*100)/100;
+function calcDto(){
+ const precio=Math.max(0,+document.getElementById('precio').value||0);
+ const d1=Math.min(100,Math.max(0,+document.getElementById('dto').value||0));
+ const d2=Math.min(100,Math.max(0,+document.getElementById('dto2').value||0));
+ const uds=Math.max(1,Math.round(+document.getElementById('uds').value||1));
+ const trasPrimero=r2(precio*(1-d1/100));
+ const final=r2(trasPrimero*(1-d2/100));
+ const ahorroUd=r2(precio-final);
+ const efectivo=precio>0?r2((1-final/precio)*100):0;
+ document.getElementById('res').innerHTML=`<div class="big">${fmt(final)} <small>precio final por unidad</small></div>
+ <table><tr><td>Precio original</td><td>${fmt(precio)}</td></tr>
+ <tr><td>Tras el ${d1}% de descuento</td><td>${fmt(trasPrimero)}</td></tr>
+ ${d2?`<tr><td>Tras el ${d2}% extra acumulable</td><td>${fmt(final)}</td></tr>`:''}
+ <tr><td>Ahorro por unidad</td><td>${fmt(ahorroUd)}</td></tr>
+ <tr><td><b>Descuento efectivo real</b></td><td><b>${efectivo.toLocaleString('es-ES')}%</b></td></tr>
+ ${uds>1?`<tr><td>Total por ${uds} unidades</td><td>${fmt(r2(final*uds))}</td></tr>
+ <tr><td>Ahorro total</td><td>${fmt(r2(ahorroUd*uds))}</td></tr>`:''}</table>`;
+}
+calcDto();
+</script><section class="related"><h2>Otras herramientas gratuitas</h2><ul><li><a href="sueldo-neto.html">Sueldo neto</a></li><li><a href="finiquito.html">Finiquito</a></li><li><a href="cuota-autonomo.html">Cuota autónomo</a></li><li><a href="hipoteca.html">Hipoteca</a></li><li><a href="iva.html">IVA</a></li><li><a href="factura.html">Facturas</a></li><li><a href="json-csv.html">JSON a CSV</a></li></ul></section></main>
+<footer><div class="wrap"><div class="foot-grid">
+<div><a class="logo" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#0A7A55"/><path d="M10 23.5v-6M17 23.5V10.5M24 23.5v-9" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="10" r="2.6" fill="#F5B81D"/></svg><span class="wordmark">Calcula<span>ES</span></span></a>
+<p>Calculadoras gratuitas para España, sin registro. Cifras oficiales de 2026, desglose completo de cada cálculo y ningún dato sale de tu navegador.</p></div>
+<div><h3>Herramientas</h3><ul><li><a href="sueldo-neto.html">Sueldo neto</a></li><li><a href="finiquito.html">Finiquito</a></li><li><a href="cuota-autonomo.html">Cuota autónomo</a></li><li><a href="hipoteca.html">Hipoteca</a></li><li><a href="iva.html">IVA</a></li><li><a href="descuento.html">Descuento</a></li><li><a href="factura.html">Facturas</a></li><li><a href="json-csv.html">JSON a CSV</a></li></ul></div>
+<div><h3>CalculaES</h3><ul><li><a href="index.html#herramientas">Todas las herramientas</a></li><li><a href="sobre.html">Sobre nosotros</a></li><li><a href="privacidad.html">Privacidad</a></li></ul></div>
+</div>
+<div class="foot-legal"><span>Los cálculos son estimaciones orientativas y no sustituyen el asesoramiento de un profesional ni los simuladores oficiales.</span>
+<span><a href="sobre.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad</a></span></div>
+</div></footer>
+</body></html>
