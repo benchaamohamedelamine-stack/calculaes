@@ -11,6 +11,7 @@
 - [Calculadora de descuento](https://benchaamohamedelamine-stack.github.io/calculaes/descuento.html)
 - [Generador de facturas gratis](https://benchaamohamedelamine-stack.github.io/calculaes/factura.html)
 - [Conversor JSON a CSV](https://benchaamohamedelamine-stack.github.io/calculaes/json-csv.html)
+- [Generador de códigos QR gratis](https://benchaamohamedelamine-stack.github.io/calculaes/codigo-qr.html)
 
 ## Información
 - [Sobre nosotros](https://benchaamohamedelamine-stack.github.io/calculaes/sobre.html)
